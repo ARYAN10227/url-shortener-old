@@ -126,6 +126,6 @@ container or load-balancer health check.
 
 Built by **Aryan Raj** ·
 [GitHub](https://github.com/ARYAN10227) ·
-[LinkedIn](https://linkedin.com/in/aryan-raj-2b3868340)
+[LinkedIn](https://www.linkedin.com/in/aryanrajx/)
 
 </div>
