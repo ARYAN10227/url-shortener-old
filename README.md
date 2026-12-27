@@ -57,6 +57,27 @@ sequenceDiagram
 - The cache TTL never outlives the link: it's capped at the link's remaining lifetime when it has an expiry.
 - **Updating, disabling or deleting** a link deletes its Redis key, so stale redirects are never served.
 
+## 📊 Load test
+
+Measured on 27 December 2026 on one MacBook (Apple M3, 16 GB) with the app, MongoDB, Redis and the load
+generator all on the same machine. Each redirect also stores a click in MongoDB.
+
+| Redirects/s | Duration | Requests | Errors | p50 | p95 | p99 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 500 | 20 s | 10,000 | 0 | 1.3 ms | 2.4 ms | 3.6 ms |
+| 1,000 | 20 s | 20,000 | 0 | 1.4 ms | 2.3 ms | 2.9 ms |
+| 3,000 | 20 s | 60,000 | 0 | 1.5 ms | 2.5 ms | 3.0 ms |
+| 3,000 | 60 s | 180,000 | 0 | 1.4 ms | 2.5 ms | 3.1 ms |
+
+There is no network in between, so real users would see higher latency. The slowest single request took 148 ms.
+The cache started empty and the test used 1,000 links, so the hit rate says little about real traffic.
+
+Run it yourself (needs `mongod`, `redis-server` and Node.js; it uses its own ports and a temporary folder):
+
+```sh
+npm ci && ./loadtest/run.sh .
+```
+
 ## 🔄 v1 → current version
 
 | | v1 (this repo) | Current ([api](https://github.com/ARYAN10227/url-shortener-api) + [frontend](https://github.com/ARYAN10227/url-shortener-frontend)) |
@@ -71,8 +92,8 @@ sequenceDiagram
 ## 🚀 Run it locally
 
 ```sh
-git clone https://github.com/ARYAN10227/url-shortener.git
-cd url-shortener
+git clone https://github.com/ARYAN10227/url-shortener-old.git
+cd url-shortener-old
 cp .env.example .env
 docker compose up --build      # app on http://localhost:3000, with MongoDB and Redis
 ```
