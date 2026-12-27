@@ -19,7 +19,7 @@
 > | | Repo | Live |
 > |---|---|---|
 > | ⚛️ Frontend (React, Vercel) | [url-shortener-frontend](https://github.com/ARYAN10227/url-shortener-frontend) | [▶ Open the app](https://url-shortener-frontend-t-aryan.vercel.app) |
-> | 🟢 REST API (Express, MongoDB, Render) | [url-shortener-api](https://github.com/ARYAN10227/url-shortener-api) | [📘 Swagger docs](https://url-shortener-api-h1dj.onrender.com/api-docs) |
+> | 🟢 REST API (Express, MongoDB, Vercel) | [url-shortener-api](https://github.com/ARYAN10227/url-shortener-api) | [📘 Swagger docs](https://shortly-api-dun.vercel.app/api-docs) |
 > | 📊 Click analytics pipeline (Kafka → ClickHouse) | [clickstream-pipeline](https://github.com/ARYAN10227/clickstream-pipeline) | [🎬 Demo video](https://youtu.be/em_TnU8WQkU) |
 
 ---
@@ -86,7 +86,7 @@ npm ci && ./loadtest/run.sh .
 | Redirect hot path | Redis cache-aside | Direct indexed MongoDB lookup (one fewer service to run on free hosting) |
 | UI | None (API + Swagger) | Full dashboard, analytics pages, one-click demo |
 | Hardening | Helmet, JWT | + rate limiting per client IP, reserved codes, JSON error handling, demo guard rails |
-| Hosting | Docker Compose | Vercel + Render + MongoDB Atlas, with a keep-alive job |
+| Hosting | Docker Compose | Vercel + MongoDB Atlas |
 | Analytics at scale | Clicks in MongoDB | Streaming pipeline: [ClickPipe](https://github.com/ARYAN10227/clickstream-pipeline) (Redpanda → ClickHouse, 20K events/s) |
 
 ## 🚀 Run it locally
